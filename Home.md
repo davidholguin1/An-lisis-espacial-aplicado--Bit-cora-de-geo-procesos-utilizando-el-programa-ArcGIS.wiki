@@ -14,7 +14,7 @@ Los geo procesos incluidos en la presentación son los siguiente:
 5. Indice de Moran  
 
 
-##1.
+## 1. DENSITY.
 **Existen 3 tipos de metodologías density:**
 La primera es de point density, el imput necesario para este proceso es una capa con puntos; este geo proceso calcula la densidad de las entidades de punto alrededor de cada celda ráster de salida. Es decir, genera una matriz de cuadriculas y a cada posición le calcula la cantidad de puntos propios y de sus contiguos, y a ese dato se le divide entre el área del ráster.
 
@@ -47,7 +47,7 @@ Donde 𝑝𝑜𝑝_𝑖 es un parámetro opcional que describe el campo de la po
 
 
 
-##Trend
+## 2. TREND
 Este proceso sirve para identificar cual es la tendencia o función que describe el comportamiento de puntos dependiendo de la superficie sobre los que estos se encuentren, para realizar este proceso utiliza una interpolación polinómica global que ajusta una superficie suave definida por una función matemática (polinómica) a los puntos de muestra de entrada.
 
 Aunque este proceso suele ser usado con fines topográficos, desde una perspectiva económica se puede utilizar modificando la variable de variación (superficie), por una variable económica que cambie gradualmente en el espacio, con el fin de determinar el comportamiento de dicha variable cada vez que se aleja o acerca a un determinado punto. 
