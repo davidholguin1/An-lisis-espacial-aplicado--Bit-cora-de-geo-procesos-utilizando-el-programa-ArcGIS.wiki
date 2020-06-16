@@ -52,6 +52,11 @@ Este proceso sirve para identificar cual es la tendencia o función que describe
 
 Aunque este proceso suele ser usado con fines topográficos, desde una perspectiva económica se puede utilizar modificando la variable de variación (superficie), por una variable económica que cambie gradualmente en el espacio, con el fin de determinar el comportamiento de dicha variable cada vez que se aleja o acerca a un determinado punto. 
 
+Existen dos tipos de _trend_ el** lineal **y el **logístico**. El primero crea un ráster de punto flotante. Mediante una regresión por mínimos cuadrados se calcula una función que minimiza la distancia cuadrática entre los puntos y la curva. Este método permite controlar el orden de la función utilizada para ajustar a la superficie.
+
+El logístico genera una superficie de tendencia adecuada para la predicción de la presencia o ausencia de un determinado fenómeno (en forma de probabilidad) en un determinado conjunto de ubicaciones (x,y) en el espacio. Es decir, a cada posición le asigna una probabilidad de asumir un valor z que depende de todos los valores de la muestra. 
+
+
 
 
  
