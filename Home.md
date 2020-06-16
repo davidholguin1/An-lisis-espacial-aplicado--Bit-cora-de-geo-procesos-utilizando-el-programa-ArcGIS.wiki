@@ -1,4 +1,4 @@
-## Bitácora de geo procesos utilizando el programa ArcGIS
+## Bitácora de geoprocesos utilizando el programa ArcGIS
 
 Esta presentación menciona, explica y ejemplariza algunas metodologías que pueden ser utilizadas para realizar economía regional aplicada.
 
@@ -11,7 +11,7 @@ Los geo procesos incluidos en la presentación son los siguiente:
 2. Trend
 3. Spline 
 4. Kriging 
-5. Indice de Moran  
+5. AnálisIs espacial en R 
 
 
 ## 1. DENSITY.
@@ -75,6 +75,15 @@ El tipo de tensión controla la rigidez de la superficie en función del caráct
 ## 4. Kriging
 
 El kriging puede ser entendido como una predicción lineal o una forma de inferencia bayesiana. Parte del principio: puntos próximos en el espacio tienden a tener valores más parecidos que los puntos más distantes. La técnica de kriging asume que los datos recogidos de una determinada población se encuentran correlacionados en el espacio.
+
+
+## 5. Análisis espacial en R
+
+
+Para realizar los procesos geoestadísticos es necesario indicar cual es la carpeta contenedora de los archivos de interés, para ello se utiliza el comando **setwd**
+
+
+Es importante tener en cuenta que la ubicación de la carpeta contenedora utiliza backslash (\) para indicar el orden jerárquico de las carpetas de la ubicación, sin embargo, en R es necesario cambiar este símbolo por slash (/).
 
 
 
