@@ -83,6 +83,10 @@ El kriging puede ser entendido como una predicción lineal o una forma de infer
 Para realizar los procesos geoestadísticos es necesario indicar cual es la carpeta contenedora de los archivos de interés, para ello se utiliza el comando **setwd**
 
 
+`setwd('C:/Users/carpeta_contenedora’)`
+
+
+
 Es importante tener en cuenta que la ubicación de la carpeta contenedora utiliza backslash (\) para indicar el orden jerárquico de las carpetas de la ubicación, sin embargo, en R es necesario cambiar este símbolo por slash (/).
 
 
@@ -92,6 +96,11 @@ Una vez el software identifica la carpeta de donde se van a importan los archivo
 
 Una vez instalada la librería se procede a llamarla con algunos paquetes complementarios de la misma librería.
 
+`library(sf)`
+`installed.packages(sp)`
+`install.packages(maptools)`
+`library(maptools)`
+`library(gstat)`
 
 
 
@@ -110,12 +119,14 @@ Es posible importar varios mapas y graficarlos al tiempo, sin embargo, es necesa
 
 
 **Intersect en R**
+
+
 En el ejercicio anterior se importaron la cartografía de Cundinamarca y las vías del mismo municipios, y se extrajo el municipio de Girardot de la cartografía de Cundinamrca, a continuación, se explica el proceso para realizar un intersect entre las cartografías de Girardot y las vías, es importante recordar que es necesario para este ejercicio que espacialmente los mapas en alguna parte se superpongan.
 
 Es necesario que ambos mapas se encuentren en el mismo sistema geográfico, si no se esta seguro de que así sea se puede proyectar alguno de los mapas con el mismo sistema geográfico del otro mapa.
 
 
-Con la función st_intersection se hace el intersect entre ambas cartografías.
+Con la función **st_intersection** se hace el _intersect_ entre ambas cartografías.
 
 
 
