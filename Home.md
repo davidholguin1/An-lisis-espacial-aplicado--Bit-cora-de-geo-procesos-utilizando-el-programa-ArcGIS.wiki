@@ -66,6 +66,18 @@ La herramienta Spline utiliza un método de interpolación que estima valores us
 Donde N, es el número de puntos y 𝜆_𝑗 son el número de coeficientes hallados mediante el sistema de ecuaciones y r es la distancia desde el punto (x,y) al punto j.
 
 
+Hay dos tipos de spline: regularizado y de tensión. El tipo regularizado crea una superficie suave que cambia gradualmente con valores que pueden estar fuera del rango de datos de muestra El parámetro Peso especifica el peso adjunto a los términos de derivada tercera durante la minimización, denominados _τ_.
+
+
+El tipo de tensión controla la rigidez de la superficie en función del carácter del fenómeno modelado. Crea una superficie menos suave con valores que están más restringidos por el rango de datos de la muestra El parámetro Peso especifica el peso adjunto a los términos de derivada primera durante la minimización, denominados
+
+
+
+El kriging puede ser entendido como una predicción lineal o una forma de inferencia bayesiana. Parte del principio: puntos próximos en el espacio tienden a tener valores más parecidos que los puntos más distantes. La técnica de kriging asume que los datos recogidos de una determinada población se encuentran correlacionados en el espacio.
+
+
+
+
 
 
  
