@@ -101,6 +101,11 @@ Con el comando st_read es posible identificar cual es el archivo extensión .shp
 
 Para este ejercicio se utilizarán cartografías de Cundinamarca y vías nacionales. El primer mapa en importarse es el de Cundinamarca.
 
+Para graficar el mapa se utiliza el comando plot, en el cual se tiene que especificar el nombre del objeto como se llamo el mapa y la dimensión de la coordenadas del mapa con la opción axis.
+
+
+
+
 
 
 
