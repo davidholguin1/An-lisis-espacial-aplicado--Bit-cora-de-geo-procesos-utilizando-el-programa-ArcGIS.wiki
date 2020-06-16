@@ -63,6 +63,9 @@ El logístico genera una superficie de tendencia adecuada para la predicción de
 La herramienta Spline utiliza un método de interpolación que estima valores usando una función matemática que minimiza la curvatura general de la superficie, lo que resulta en una superficie suave que pasa exactamente por los puntos del _imput_.  La ecuación general que describe esta herramienta es:
 
 
+Donde N, es el número de puntos y 𝜆_𝑗 son el número de coeficientes hallados mediante el sistema de ecuaciones y r es la distancia desde el punto (x,y) al punto j.
+
+
 
 
  
