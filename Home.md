@@ -97,9 +97,20 @@ Una vez el software identifica la carpeta de donde se van a importan los archivo
 Una vez instalada la librería se procede a llamarla con algunos paquetes complementarios de la misma librería.
 
 `library(sf)`
+
+
 `installed.packages(sp)`
+
+
+
 `install.packages(maptools)`
+
+
+
 `library(maptools)`
+
+
+
 `library(gstat)`
 
 
@@ -109,6 +120,19 @@ Con el comando st_read es posible identificar cual es el archivo extensión .shp
 
 
 Para este ejercicio se utilizarán cartografías de Cundinamarca y vías nacionales. El primer mapa en importarse es el de Cundinamarca.
+
+
+`Cundinamarca<-st_read("Mapa1.shp")`
+
+
+
+`Cundinamarca `
+
+
+
+
+`summary(Cundinamarca)`
+
 
 Para graficar el mapa se utiliza el comando plot, en el cual se tiene que especificar el nombre del objeto como se llamo el mapa y la dimensión de la coordenadas del mapa con la opción axis.
 
