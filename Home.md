@@ -56,6 +56,12 @@ Existen dos tipos de _trend_ el** lineal **y el **logístico**. El primero crea 
 
 El logístico genera una superficie de tendencia adecuada para la predicción de la presencia o ausencia de un determinado fenómeno (en forma de probabilidad) en un determinado conjunto de ubicaciones (x,y) en el espacio. Es decir, a cada posición le asigna una probabilidad de asumir un valor z que depende de todos los valores de la muestra. 
 
+## 3. SPLINE
+
+
+
+La herramienta Spline utiliza un método de interpolación que estima valores usando una función matemática que minimiza la curvatura general de la superficie, lo que resulta en una superficie suave que pasa exactamente por los puntos del _imput_.  La ecuación general que describe esta herramienta es:
+
 
 
 
