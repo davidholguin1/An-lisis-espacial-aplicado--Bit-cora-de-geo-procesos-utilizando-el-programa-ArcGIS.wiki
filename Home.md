@@ -14,8 +14,43 @@ Los geo procesos incluidos en la presentación son los siguiente:
 5. Indice de Moran  
 
 
+##1.
+**Existen 3 tipos de metodologías density:**
+La primera es de point density, el imput necesario para este proceso es una capa con puntos; este geo proceso calcula la densidad de las entidades de punto alrededor de cada celda ráster de salida. Es decir, genera una matriz de cuadriculas y a cada posición le calcula la cantidad de puntos propios y de sus contiguos, y a ese dato se le divide entre el área del ráster.
 
 
+**¿Qué es una celda ráster?**
+Consta de una matriz de celdas (o píxeles) organizadas en filas y columnas (o una cuadrícula) en la que cada celda contiene un valor que representa información, como la temperatura.
+
+
+A la hora de realizar el Density es necesario tener en cuenta lo siguiente:
+Los valores más grandes del parámetro de radio producen un ráster de densidad más generalizado. Los valores más pequeños producen un ráster que muestra más detalles. 
+
+
+El radio de búsqueda dentro del cual se calcula la densidad. Las unidades están basadas en la unidad lineal de la proyección de la referencia espacial de salida.
+El valor predeterminado es el menor del ancho o de la altura de la extensión de la salida en la referencia espacial de la salida, divido entre 30.
+
+
+Solo los puntos que caen dentro del vecindario se consideran al calcular la densidad. Si no hay puntos dentro del vecindario en una celda en particular, a esa celda se le asigna ‘NoData’.
+
+
+**Line density**
+Necesita de una cartografía de líneas. Esta herramienta calcula la densidad de las entidades lineales en la vecindad de cada celda ráster de salida. La densidad se calcula en unidades de longitud por unidad de área.
+Conceptualmente, se dibuja un círculo alrededor de cada centro de celda ráster utilizando el radio de búsqueda. La longitud de la parte de cada línea que está dentro del círculo se multiplica por su valor de Campo de población. Estos números se suman y el total se divide por el área del círculo.  
+
+El ultimo es el kernel density, el cual calcula la densidad de las entidades en la vecindad de esas entidades. Este proceso puede realizarse tanto para puntos como para líneas, la ecuación que describe el comportamiento de esta densidad de puntos es el siguiente:
+
+
+𝐾𝑒𝑟𝑛𝑒𝑙 𝑑𝑒𝑛𝑠𝑖𝑡𝑦=  1/〖(𝑟𝑎𝑑𝑖𝑜)〗^2  ∑1_(𝑖=1)^𝑛▒〖(3/𝜋∗〖𝑝𝑜𝑝〗_𝑖 (〖1−(〖𝑑𝑖𝑠𝑡〗_𝑖/𝑟𝑎𝑑𝑖𝑜)^2)〗^2)〗
+
+Donde 𝑝𝑜𝑝_𝑖 es un parámetro opcional que describe el campo de la población del punto i, y 〖𝑑𝑖𝑠𝑡〗_𝑖 es la distancia que existe entre el punto i y la ubicación (x,y). 
+
+
+
+##Trend
+Este proceso sirve para identificar cual es la tendencia o función que describe el comportamiento de puntos dependiendo de la superficie sobre los que estos se encuentren, para realizar este proceso utiliza una interpolación polinómica global que ajusta una superficie suave definida por una función matemática (polinómica) a los puntos de muestra de entrada.
+
+Aunque este proceso suele ser usado con fines topográficos, desde una perspectiva económica se puede utilizar modificando la variable de variación (superficie), por una variable económica que cambie gradualmente en el espacio, con el fin de determinar el comportamiento de dicha variable cada vez que se aleja o acerca a un determinado punto. 
 
 
 
