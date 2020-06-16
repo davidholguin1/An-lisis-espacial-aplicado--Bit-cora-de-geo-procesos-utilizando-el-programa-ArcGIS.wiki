@@ -104,6 +104,26 @@ Para este ejercicio se utilizarán cartografías de Cundinamarca y vías naciona
 Para graficar el mapa se utiliza el comando plot, en el cual se tiene que especificar el nombre del objeto como se llamo el mapa y la dimensión de la coordenadas del mapa con la opción axis.
 
 
+Si se desea realizar el análisis sobre un polígono particular del mapa, en este caso un municipio se puede extraer la información de ese polígono con el siguiente comando.
+
+Es posible importar varios mapas y graficarlos al tiempo, sin embargo, es necesario que la ubicación de la carpeta contenedora de los archivos sea la misma.
+
+
+**Intersect en R**
+En el ejercicio anterior se importaron la cartografía de Cundinamarca y las vías del mismo municipios, y se extrajo el municipio de Girardot de la cartografía de Cundinamrca, a continuación, se explica el proceso para realizar un intersect entre las cartografías de Girardot y las vías, es importante recordar que es necesario para este ejercicio que espacialmente los mapas en alguna parte se superpongan.
+
+Es necesario que ambos mapas se encuentren en el mismo sistema geográfico, si no se esta seguro de que así sea se puede proyectar alguno de los mapas con el mismo sistema geográfico del otro mapa.
+
+
+Con la función st_intersection se hace el intersect entre ambas cartografías.
+
+
+
+Con el fin de identificar si los resultados son los esperados se puede mirar las características de la intersección con los siguientes comandos.
+
+
+
+
 
 
 
