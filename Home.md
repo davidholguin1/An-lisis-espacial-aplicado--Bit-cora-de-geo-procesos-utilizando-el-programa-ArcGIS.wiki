@@ -72,6 +72,7 @@ Hay dos tipos de spline: regularizado y de tensión. El tipo regularizado crea u
 El tipo de tensión controla la rigidez de la superficie en función del carácter del fenómeno modelado. Crea una superficie menos suave con valores que están más restringidos por el rango de datos de la muestra El parámetro Peso especifica el peso adjunto a los términos de derivada primera durante la minimización, denominados
 
 
+## 4. Kriging
 
 El kriging puede ser entendido como una predicción lineal o una forma de inferencia bayesiana. Parte del principio: puntos próximos en el espacio tienden a tener valores más parecidos que los puntos más distantes. La técnica de kriging asume que los datos recogidos de una determinada población se encuentran correlacionados en el espacio.
 
