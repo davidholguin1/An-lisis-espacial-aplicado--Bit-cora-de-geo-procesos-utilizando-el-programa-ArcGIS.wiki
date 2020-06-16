@@ -86,6 +86,24 @@ Para realizar los procesos geoestadísticos es necesario indicar cual es la carp
 Es importante tener en cuenta que la ubicación de la carpeta contenedora utiliza backslash (\) para indicar el orden jerárquico de las carpetas de la ubicación, sin embargo, en R es necesario cambiar este símbolo por slash (/).
 
 
+Una vez el software identifica la carpeta de donde se van a importan los archivos es necesario descargar la librería sf que es la que permite manejar archivos de mapas como los de tipo .shp. Si se esta utilizando el programa R estudio para importar la librería se pincha en la opción packages, seguido de la opción install y se procede a buscar la librería de conveniencia en este caso sf.
+
+
+
+Una vez instalada la librería se procede a llamarla con algunos paquetes complementarios de la misma librería.
+
+
+
+
+Con el comando st_read es posible identificar cual es el archivo extensión .shp que se encuentra en la ubicación anteriormente mencionada y con el cual se quiere trabajar, antecedido por el nombre como se quiere llamar el objeto, además es posible ver la tabla de atributos que se encuentra en el mapa con el comando summary. 
+
+
+
+Para este ejercicio se utilizarán cartografías de Cundinamarca y vías nacionales. El primer mapa en importarse es el de Cundinamarca.
+
+
+
+
 
 
 
