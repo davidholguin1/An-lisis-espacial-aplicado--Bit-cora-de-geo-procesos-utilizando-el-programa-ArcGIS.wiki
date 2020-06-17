@@ -127,6 +127,9 @@ Hay dos tipos de spline: regularizado y de tensión. El tipo regularizado crea u
 El tipo de tensión controla la rigidez de la superficie en función del carácter del fenómeno modelado. Crea una superficie menos suave con valores que están más restringidos por el rango de datos de la muestra El parámetro Peso especifica el peso adjunto a los términos de derivada primera durante la minimización, denominados Φ. La localización de estas técnicas se encuentra en la siguiente ruta:
 
 
+![ubicacion spline](https://github.com/davidholguin1/Elementos-basicos-de-ArcGis/blob/master/ubicacion%20spline.png)
+
+
 La opción REGULARIZADA del tipo Spline generalmente produce superficies más lisas que las creadas con la opción TENSIÓN.
 Con la opción REGULARIZADO, los valores más altos utilizados para el parámetro de peso producen superficies más lisas. Los valores ingresados para este parámetro deben ser iguales o mayores que cero. Los valores típicos utilizados son 0, 0.001, 0.01, 0.1 y 0.5. El peso es el cuadrado del parámetro referido en la literatura como tau (t).
 Con la opción TENSIÓN, los valores más altos ingresados para el parámetro de peso dan como resultado superficies algo más gruesas, pero superficies que se ajustan estrechamente a los puntos de control. Los valores ingresados deben ser iguales o mayores que cero. Los valores típicos son 0, 1, 5 y 10. El Peso es el cuadrado del parámetro referido en la literatura como phi (Φ).
