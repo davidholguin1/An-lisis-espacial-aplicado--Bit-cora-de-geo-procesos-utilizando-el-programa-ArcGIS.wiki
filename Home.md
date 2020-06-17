@@ -142,6 +142,37 @@ Algunos conjuntos de datos de entrada pueden tener varios puntos con las mismas 
 Las diversas herramientas de interpolación pueden manejar esta condición de datos de manera diferente. Por ejemplo, en algunos casos, el primer punto coincidente encontrado se utiliza para el cálculo; en otros casos, se usa el último punto encontrado. Esto puede hacer que algunas ubicaciones en el ráster de salida tengan valores diferentes de los que podría esperar. La solución es preparar sus datos eliminando estos puntos coincidentes. La herramienta Recopilar eventos en la caja de herramientas Estadísticas espaciales es útil para identificar cualquier punto coincidente en sus datos.
 
 
+## Kriging
+
+
+El método anterior es considerado un método determinístico porque está basado directamente en fórmulas matemáticas específicas que determinan la suavidad de la superficie resultante. Hay una segunda familia de métodos de interpolación que consta de métodos geoestadísticos, como kriging
+
+
+El kriging puede ser entendido como una predicción lineal o una forma de inferencia bayesiana. Parte del principio: puntos próximos en el espacio tienden a tener valores más parecidos que los puntos más distantes. La técnica de kriging asume que los datos recogidos de una determinada población se encuentran correlacionados en el espacio. Esto es, si en un vertedero de residuos tóxicos y peligrosos la concentración de zinc en un punto p es x, será muy probable que se encuentren resultados muy próximos a x cuanto más próximos se esté del punto p (principio de geoestadística). Sin embargo, desde una cierta distancia de p, ciertamente no se encontrarán valores próximos a x porque la correlación espacial puede dejar de existir. Se considera al método de kriging del tipo MELI (Mejor Estimador Lineal Insesgado) o ELIO (Estimador Lineal Insesgado Óptimo): es lineal porque sus estimaciones son combinaciones lineales ponderadas de los datos existentes; y es insesgado porque procura que la media de los errores (desviaciones entre el valor real y el valor estimado) sea nula; es el mejor (óptimo) porque los errores de estimación tienen una variancia (variancia de estimación) mínima. El término kriging abarca una serie de métodos. 
+
+
+Antes de definir que metodolgia kriging realizar es necesario calcular el semivariograma empírico de los datos, que es una herramienta que permite analizar el comportamiento espacial de una variable sobre un área definida, Una semivariancia es la medida del grado de dependencia espacial entre dos muestras. La magnitud de la semivariancia entre dos puntos depende de la distancia entre ellos, implicando en semivariancias menores para distancias menores y semivariancias mayores para distancias mayores. El gráfico de las semivariancias en función de la distancia a un punto es llamado de semivariograma. la fórmula para calcularlo es:
+
+
+Semivariograma = 0.5 * promedio((valori – valorj)2)
+
+
+Una vez calculado el semivariograma se puede calcular el kriging con las distintos modelos:
+
+
+* Circular
+* Esférica
+* Exponencial
+* Gaussiana
+* Lineal
+
+
+Cada una de estas metodologías tiene un formula relacionada, y se deberá escoger aquel que se ajuste mejor a los datos de la muestra es decir aquel en el que la distancia cuadrática entre los puntos y el semivariograma teórico sea la menor. Por lo general el kriging ordinario es el más más utilizado de los métodos, presupone que el valor medio constante es desconocido. A continuación, se muestra la localización de la herramienta Kriging:
+
+![ubicacion kriging](https://github.com/davidholguin1/Elementos-basicos-de-ArcGis/blob/master/ubicacion%20kriging.png)
+
+
+
 
 
 
