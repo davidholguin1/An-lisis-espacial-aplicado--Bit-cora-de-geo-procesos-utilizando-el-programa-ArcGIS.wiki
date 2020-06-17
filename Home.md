@@ -12,7 +12,7 @@ Cabe aclara que antes de realizar estas técnicas es necesario analizar el senti
 
 Para algunos de los procesos sus outputs son ráster. Un ráster es una matriz de celdas (o píxeles) organizadas en filas y columnas (o una cuadrícula) en la que cada celda contiene un valor que representa información. Un uso común de los datos ráster en un SIG es en forma de visualización de fondo para otras capas de entidades. Este tipo de información de salida puede ser transformada a una cartografía shp.
 
-
+![point density](https://github.com/davidholguin1/Elementos-basicos-de-ArcGis/blob/master/point%20density.png)
 
 Los geo procesos incluidos en la presentación son los siguiente:
 
@@ -30,9 +30,16 @@ Existen 3 tipos de metodologías density, la primera es de **point density**, el
 
 El valor de cada punto se puede ponderar, es decir se le puede dar más valor a algunos puntos que a otros, la forma de ponderar es incluyendo una variable ponderadora dentro de los imputs, un ejemplo de cuando usar esta ponderación puede ser la cantidad de hurtos en puntos específicos de la ciudad, es probable que existan puntos determinados donde la delincuencia sea mayor y por lo tanto deba ponderarse de mayor manera en estos lugares.
 
+
+
+
+
 La segunda es **line density**, el cual necesita de una cartografía de líneas. Esta herramienta calcula la densidad de las entidades lineales en la vecindad de cada celda ráster de salida. La densidad se calcula en unidades de longitud por unidad de área.
 
 Conceptualmente, se dibuja un círculo alrededor de cada centro de celda ráster utilizando el radio de búsqueda. La longitud de la parte de cada línea que está dentro del círculo se multiplica por su valor de Campo de población. Estos números se suman y el total se divide por el área del círculo.
+
+
+![line denstity](https://github.com/davidholguin1/Elementos-basicos-de-ArcGis/blob/master/line%20denstity.png)
 
 El ultimo es el **kernel density**, el cual calcula la densidad de las entidades en la vecindad de esas entidades. Este proceso puede realizarse tanto para puntos como para líneas, la ecuación que describe el comportamiento de esta densidad de puntos es el siguiente:
 
