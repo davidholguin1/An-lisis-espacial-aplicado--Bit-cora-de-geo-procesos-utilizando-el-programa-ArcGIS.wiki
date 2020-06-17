@@ -111,6 +111,11 @@ Algunos conjuntos de datos de entrada pueden tener varios puntos con las mismas 
 Las diversas herramientas de interpolación pueden manejar esta condición de datos de manera diferente. Por ejemplo, en algunos casos, el primer punto coincidente encontrado se utiliza para el cálculo; en otros casos, se usa el último punto encontrado. Esto puede hacer que algunas ubicaciones en el ráster de salida tengan valores diferentes de los que podría esperar. La solución es preparar sus datos eliminando estos puntos coincidentes. La herramienta Recopilar eventos en la caja de herramientas Estadísticas espaciales es útil para identificar cualquier punto coincidente en sus datos.
 
 
+## Spline
+
+
+La herramienta Spline utiliza un método de interpolación que estima valores usando una función matemática que minimiza la curvatura general de la superficie, lo que resulta en una superficie suave que pasa exactamente por los puntos del imput.  La ecuación general que describe esta herramienta es:
+
 
 
 
