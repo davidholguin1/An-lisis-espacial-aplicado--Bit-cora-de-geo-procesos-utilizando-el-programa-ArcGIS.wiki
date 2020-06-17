@@ -172,6 +172,63 @@ Cada una de estas metodologías tiene un formula relacionada, y se deberá escog
 ![ubicacion kriging](https://github.com/davidholguin1/Elementos-basicos-de-ArcGis/blob/master/ubicacion%20kriging.png)
 
 
+## Análisis espacial en R
+
+
+Para realizar los procesos geoestadísticos es necesario indicar cual es la carpeta contenedora de los archivos de interés, para ello se utiliza el comando **setwd**  
+
+`setwd('C:/Users/carpeta_contenedora’)`
+
+Es importante tener en cuenta que la ubicación de la carpeta contenedora utiliza backslash (\) para indicar el orden jerárquico de las carpetas de la ubicación, sin embargo, en R es necesario cambiar este símbolo por slash (/).
+
+
+Una vez el software identifica la carpeta de donde se van a importan los archivos es necesario descargar la librería sf que es la que permite manejar archivos de mapas como los de tipo .shp. Si se esta utilizando el programa R estudio para importar la librería se pincha en la opción packages, seguido de la opción install y se procede a buscar la librería de conveniencia en este caso **sf**.
+
+Una vez instalada la librería se procede a llamarla con algunos paquetes complementarios de la misma librería.
+
+
+`library(sf)`
+
+
+`installed.packages(sp)`
+
+
+`install.packages(maptools)`
+
+
+`library(maptools)`
+
+
+`library(gstat)`
+
+Con el comando st_read es posible identificar cual es el archivo extensión .shp que se encuentra en la ubicación anteriormente mencionada y con el cual se quiere trabajar, antecedido por el nombre como se quiere llamar el objeto, además es posible ver la tabla de atributos que se encuentra en el mapa con el comando summary. Para este ejercicio se utilizarán cartografías de Cundinamarca y vías nacionales. El primer mapa en importarse es el de Cundinamarca.
+
+`Cundinamarca<-st_read("Mapa1.shp")`
+
+
+`Cundinamarca `
+
+
+`summary(Cundinamarca)`
+
+Para graficar el mapa se utiliza el comando **plot**, en el cual se tiene que especificar el nombre del objeto como se llamo el mapa y la dimensión de la coordenadas del mapa con la opción axis.
+
+
+
+`plot(Cundinamarca, axes = T,cex.axis=1.2)`
+
+Si se desea realizar el análisis sobre un polígono particular del mapa, en este caso un municipio se puede extraer la información de ese polígono con el siguiente comando. 
+
+
+`Cundinamarca = municipios[municipios$MPIO_CNMBR == "GIRARDOT",]`
+
+
+Es posible importar varios mapas y graficarlos al tiempo, sin embargo, es necesario que la ubicación de la carpta contenedora de los archivos sea la misma.
+
+
+`vias <-st_read("mapa2.shp")`
+
+
 
 
 
