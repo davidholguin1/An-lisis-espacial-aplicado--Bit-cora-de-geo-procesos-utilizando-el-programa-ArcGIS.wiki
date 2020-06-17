@@ -228,8 +228,41 @@ Es posible importar varios mapas y graficarlos al tiempo, sin embargo, es necesa
 
 `vias <-st_read("mapa2.shp")`
 
+**Intersect**
+En el ejercicio anterior se importaron la cartografía de Cundinamarca y las vías del mismo municipios, y se extrajo el municipio de Girardot de la cartografía de Cundinamrca, a continuación, se explica el proceso para realizar un intersect entre las cartografías de Girardot y las vías, es importante recordar que es necesario para este ejercicio que espacialmente los mapas en alguna parte se superpongan.
 
 
+Es necesario que ambos mapas se encuentren en el mismo sistema geográfico, si no se esta seguro de que así sea se puede proyectar alguno de los mapas con el mismo sistema geográfico del otro mapa.
+
+
+`GIRARDOTPJ<-st_transform(GIRARDOT, st_crs(vias))`
+
+
+`str_crs(GIRARDOTPJ<-)`
+
+con la función **st_intersection** se hace el intersect entre ambas cartografías.
+
+`inter<-st_intersection(GIRARDOT, vias)`
+
+Con el fin de identificar si los resultados son los esperados se puede mirar las características de la intersección con los siguientes comandos.
+
+`plot(inter)`
+
+
+`names(inter)`
+
+
+`summary(inter)`
+
+
+`view(inter)`
+
+
+
+**Merge**
+
+
+Para realizar el ejercicio de unir dos polígonos se va a extrar el municipios de Tocaima de la cartografía del departamento, es importante mencionar que para que el ejercicio tenga sentido es necesario que los polígonos a unir son contiguos, como es el caso de Tocaima y Girardot.
 
 
 
