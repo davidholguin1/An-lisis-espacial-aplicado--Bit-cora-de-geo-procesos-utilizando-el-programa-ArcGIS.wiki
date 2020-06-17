@@ -116,6 +116,28 @@ Las diversas herramientas de interpolación pueden manejar esta condición de da
 
 La herramienta Spline utiliza un método de interpolación que estima valores usando una función matemática que minimiza la curvatura general de la superficie, lo que resulta en una superficie suave que pasa exactamente por los puntos del imput.  La ecuación general que describe esta herramienta es:
 
+![ecuacion spline ](https://github.com/davidholguin1/Elementos-basicos-de-ArcGis/blob/master/ecuacion%20spline.PNG)
+
+
+Donde N, es el número de puntos y λ_json el número de coeficientes hallados mediante el sistema de ecuaciones y r es la distancia desde el punto (x,y) al punto j.
+
+Hay dos tipos de spline: regularizado y de tensión. El tipo regularizado crea una superficie suave que cambia gradualmente con valores que pueden estar fuera del rango de datos de muestra El parámetro Peso especifica el peso adjunto a los términos de derivada tercera durante la minimización, denominados τ.
+
+
+El tipo de tensión controla la rigidez de la superficie en función del carácter del fenómeno modelado. Crea una superficie menos suave con valores que están más restringidos por el rango de datos de la muestra El parámetro Peso especifica el peso adjunto a los términos de derivada primera durante la minimización, denominados Φ. La localización de estas técnicas se encuentra en la siguiente ruta:
+
+
+La opción REGULARIZADA del tipo Spline generalmente produce superficies más lisas que las creadas con la opción TENSIÓN.
+Con la opción REGULARIZADO, los valores más altos utilizados para el parámetro de peso producen superficies más lisas. Los valores ingresados para este parámetro deben ser iguales o mayores que cero. Los valores típicos utilizados son 0, 0.001, 0.01, 0.1 y 0.5. El peso es el cuadrado del parámetro referido en la literatura como tau (t).
+Con la opción TENSIÓN, los valores más altos ingresados para el parámetro de peso dan como resultado superficies algo más gruesas, pero superficies que se ajustan estrechamente a los puntos de control. Los valores ingresados deben ser iguales o mayores que cero. Los valores típicos son 0, 1, 5 y 10. El Peso es el cuadrado del parámetro referido en la literatura como phi (Φ).
+
+
+Cuanto mayor sea el valor de Número de puntos, más suave será la superficie del ráster de salida.
+Algunos conjuntos de datos de entrada pueden tener varios puntos con las mismas coordenadas x, y. Si los valores de los puntos en la ubicación común son los mismos, se consideran duplicados y no tienen efecto en la salida. Si los valores son diferentes, se consideran puntos coincidentes.
+
+
+Las diversas herramientas de interpolación pueden manejar esta condición de datos de manera diferente. Por ejemplo, en algunos casos, el primer punto coincidente encontrado se utiliza para el cálculo; en otros casos, se usa el último punto encontrado. Esto puede hacer que algunas ubicaciones en el ráster de salida tengan valores diferentes de los que podría esperar. La solución es preparar sus datos eliminando estos puntos coincidentes. La herramienta Recopilar eventos en la caja de herramientas Estadísticas espaciales es útil para identificar cualquier punto coincidente en sus datos.
+
 
 
 
